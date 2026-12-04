@@ -32,7 +32,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -116,11 +115,11 @@ final class QuestsStateManager {
 
 	static void initialize() {
 		if (initialized) return;
-		PayloadTypeRegistry.clientboundPlay().register(
+		PayloadTypeRegistry.playS2C().register(
 			QuestsPayloadAPIManager.TYPE,
 			QuestsPayloadAPIManager.CODEC
 		);
-		PayloadTypeRegistry.serverboundPlay().register(
+		PayloadTypeRegistry.playC2S().register(
 			QuestsPayloadAPIManager.TurnInPayload.TYPE,
 			QuestsPayloadAPIManager.TurnInPayload.CODEC
 		);
@@ -390,7 +389,7 @@ final class QuestsStateManager {
 		if (player == null || reward == null || reward.isEmpty()) return;
 		ItemStack remaining = reward.copy();
 		if (!player.getInventory().add(remaining) && !remaining.isEmpty()) {
-			player.drop(remaining, false, Prediction.SERVER_ONLY);
+			player.drop(remaining, false);
 		}
 	}
 
@@ -776,7 +775,7 @@ final class QuestsStateManager {
 			if (target.kind() == QuestTarget.Kind.TAG) {
 				Identifier identifier = targetIdentifier(target.id());
 				matchesTarget = identifier != null
-					&& entity.typeHolder().is(TagKey.create(Registries.ENTITY_TYPE, identifier));
+					&& entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, identifier));
 			} else {
 				if (entityTypeId == null) return false;
 				matchesTarget = false;

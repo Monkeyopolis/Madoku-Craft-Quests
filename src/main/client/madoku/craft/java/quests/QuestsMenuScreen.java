@@ -5,7 +5,7 @@ import java.util.List;
 import madoku.craft.java.core.menu.MenuScreen;
 import madoku.craft.java.core.menu.MenuSoundManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -198,7 +198,7 @@ public final class QuestsMenuScreen extends Screen {
 		return true;
 	}
 
-	private void renderMenu(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	private void renderMenu(GuiGraphics guiGraphics, int mouseX, int mouseY) {
 		guiGraphics.fill(RenderPipelines.GUI, 0, 0, this.width, this.height, 0x88000000);
 
 		int panelX = panelX();
@@ -540,7 +540,7 @@ public final class QuestsMenuScreen extends Screen {
 		if (minecraft.level == null) return "--:--:--";
 		long nextQuestWorldTime = MadokuQuestsClient.nextQuestWorldTime();
 		if (nextQuestWorldTime < 0L) return "--:--:--";
-		long remainingTicks = Math.max(0L, nextQuestWorldTime - minecraft.level.getOverworldClockTime());
+		long remainingTicks = Math.max(0L, nextQuestWorldTime - minecraft.level.getDayTime());
 		long remainingSeconds = Math.max(0L, (remainingTicks + 19L) / 20L);
 		long hours = remainingSeconds / 3_600L;
 		long minutes = (remainingSeconds % 3_600L) / 60L;
@@ -568,16 +568,16 @@ public final class QuestsMenuScreen extends Screen {
 		return Math.round(this.font.lineHeight * scale);
 	}
 
-	private void drawScaledLeftText(GuiGraphicsExtractor guiGraphics, String text, int x, int y, float scale, int color) {
+	private void drawScaledLeftText(GuiGraphics guiGraphics, String text, int x, int y, float scale, int color) {
 		if (text == null || text.isEmpty()) return;
 		guiGraphics.pose().pushMatrix();
 		guiGraphics.pose().scale(scale, scale);
-		guiGraphics.text(this.font, text, Math.round(x / scale), Math.round(y / scale), color, false);
+		guiGraphics.drawString(this.font, text, Math.round(x / scale), Math.round(y / scale), color, false);
 		guiGraphics.pose().popMatrix();
 	}
 
 	private void drawFittedLeftText(
-		GuiGraphicsExtractor guiGraphics,
+		GuiGraphics guiGraphics,
 		String text,
 		int x,
 		int y,
@@ -588,23 +588,23 @@ public final class QuestsMenuScreen extends Screen {
 		drawScaledLeftText(guiGraphics, text, x, y, fittedTextScale(text, preferredScale, maxWidth), color);
 	}
 
-	private void drawScaledCenteredText(GuiGraphicsExtractor guiGraphics, String text, int centerX, int y, float scale, int color) {
+	private void drawScaledCenteredText(GuiGraphics guiGraphics, String text, int centerX, int y, float scale, int color) {
 		if (text == null || text.isEmpty()) return;
 		int startX = Math.round(centerX - (this.font.width(text) * scale / 2.0F));
 		drawScaledLeftText(guiGraphics, text, startX, y, scale, color);
 	}
 
-	private void drawProgressCount(GuiGraphicsExtractor guiGraphics, String text, int centerX, int y, float scale, int color) {
+	private void drawProgressCount(GuiGraphics guiGraphics, String text, int centerX, int y, float scale, int color) {
 		if (text == null || text.isEmpty()) return;
 		guiGraphics.pose().pushMatrix();
 		guiGraphics.pose().translate(centerX, y);
 		guiGraphics.pose().scale(scale, scale);
-		guiGraphics.text(this.font, text, Math.round(-this.font.width(text) / 2.0F), 0, color, false);
+		guiGraphics.drawString(this.font, text, Math.round(-this.font.width(text) / 2.0F), 0, color, false);
 		guiGraphics.pose().popMatrix();
 	}
 
 	private void drawFittedRightText(
-		GuiGraphicsExtractor guiGraphics,
+		GuiGraphics guiGraphics,
 		String text,
 		int rightX,
 		int y,

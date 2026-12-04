@@ -29,11 +29,11 @@ public abstract class AbstractContainerMenuQuestCollectMixin {
 	@Unique
 	private static final Map<UUID, PendingTransfers> PENDING_TRANSFERS = new HashMap<>();
 
-	@Inject(method = "clicked(IILnet/minecraft/world/inventory/ContainerInput;Lnet/minecraft/world/entity/player/Player;)V", at = @At("HEAD"))
+	@Inject(method = "clicked(IILnet/minecraft/world/inventory/ClickType;Lnet/minecraft/world/entity/player/Player;)V", at = @At("HEAD"))
 	private void madokuCraft$beginQuestCollectionTracking(
 		int slotId,
 		int button,
-		net.minecraft.world.inventory.ContainerInput input,
+		net.minecraft.world.inventory.ClickType input,
 		Player player,
 		CallbackInfo ci
 	) {
@@ -62,11 +62,11 @@ public abstract class AbstractContainerMenuQuestCollectMixin {
 		));
 	}
 
-	@Inject(method = "clicked(IILnet/minecraft/world/inventory/ContainerInput;Lnet/minecraft/world/entity/player/Player;)V", at = @At("RETURN"))
+	@Inject(method = "clicked(IILnet/minecraft/world/inventory/ClickType;Lnet/minecraft/world/entity/player/Player;)V", at = @At("RETURN"))
 	private void madokuCraft$finishQuestCollectionTracking(
 		int slotId,
 		int button,
-		net.minecraft.world.inventory.ContainerInput input,
+		net.minecraft.world.inventory.ClickType input,
 		Player player,
 		CallbackInfo ci
 	) {

@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
@@ -49,7 +49,7 @@ final class QuestHudManager {
 		}
 		@Override public boolean isEnabled(Minecraft client) { return hasRenderablePlayer(client, true); }
 		@Override public boolean isVisible(Minecraft client) { return selectedQuestTitle() != null; }
-		@Override public void renderEditor(GuiGraphicsExtractor context, Minecraft client, int x, int y) {
+		@Override public void renderEditor(GuiGraphics context, Minecraft client, int x, int y) {
 			renderQuestHud(context, client, x, y, true);
 		}
 		@Override public String displayName() { return "Selected Quest HUD"; }
@@ -69,14 +69,14 @@ final class QuestHudManager {
 		initialized = true;
 	}
 
-	private static void renderQuestHud(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+	private static void renderQuestHud(GuiGraphics context, DeltaTracker tickCounter) {
 		Minecraft client = Minecraft.getInstance();
 		if (UiLayoutAPIManager.isEditMode()) return;
 		UiLayoutAPIManager.Position position = UiLayoutAPIManager.position(QUEST_HUD_LAYOUT);
 		renderQuestHud(context, client, position.x(), position.y(), false);
 	}
 
-	private static void renderQuestHud(GuiGraphicsExtractor context, Minecraft client, int x, int y, boolean editing) {
+	private static void renderQuestHud(GuiGraphics context, Minecraft client, int x, int y, boolean editing) {
 		if (!hasRenderablePlayer(client, editing)) return;
 		String questTitle = selectedQuestTitle();
 		if (questTitle == null) return;
@@ -159,29 +159,29 @@ final class QuestHudManager {
 
 	private static boolean hasRenderablePlayer(Minecraft client, boolean editing) {
 		return client != null && client.level != null && client.player != null
-			&& (editing || (client.gui != null && !client.gui.hud.isHidden()))
+			&& (editing || (client.gui != null && !client.options.hideGui ? true : false))
 			&& !client.player.isSpectator();
 	}
 
-	private static void drawScaledLeftText(GuiGraphicsExtractor context, Minecraft client, String text, int x, int y, float scale) {
+	private static void drawScaledLeftText(GuiGraphics context, Minecraft client, String text, int x, int y, float scale) {
 		context.pose().pushMatrix();
 		context.pose().scale(scale, scale);
-		context.text(client.font, text, Math.round(x / scale), Math.round(y / scale), TEXT_COLOR, true);
+		context.drawString(client.font, text, Math.round(x / scale), Math.round(y / scale), TEXT_COLOR, true);
 		context.pose().popMatrix();
 	}
 
-	private static void drawScaledCenteredText(GuiGraphicsExtractor context, Minecraft client, String text, int centerX, int y, float scale) {
+	private static void drawScaledCenteredText(GuiGraphics context, Minecraft client, String text, int centerX, int y, float scale) {
 		if (text == null || text.isEmpty()) return;
 		int startX = Math.round(centerX - (client.font.width(text) * scale / 2.0F));
 		drawScaledLeftText(context, client, text, startX, y, scale);
 	}
 
-	private static void drawProgressCount(GuiGraphicsExtractor context, Minecraft client, String text, int centerX, int y, float scale) {
+	private static void drawProgressCount(GuiGraphics context, Minecraft client, String text, int centerX, int y, float scale) {
 		if (text == null || text.isEmpty()) return;
 		context.pose().pushMatrix();
 		context.pose().translate(centerX, y);
 		context.pose().scale(scale, scale);
-		context.text(client.font, text, Math.round(-client.font.width(text) / 2.0F), 0, TEXT_COLOR, true);
+		context.drawString(client.font, text, Math.round(-client.font.width(text) / 2.0F), 0, TEXT_COLOR, true);
 		context.pose().popMatrix();
 	}
 
