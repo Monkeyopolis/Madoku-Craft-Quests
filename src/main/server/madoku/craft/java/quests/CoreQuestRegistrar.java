@@ -25,6 +25,9 @@ public final class CoreQuestRegistrar implements QuestCategoryRegistrar {
 	public static final String CHAINMAIL_ARMOR = "chainmail-armor";
 	public static final String ENCHANTING_BOTTLES = "enchanting-bottles";
 	public static final String MAKING_FIRE = "making-fire";
+	public static final String GLOWING_STONES = "glowing-stones";
+	public static final String PREMIUM_MATERIAL = "premium-material";
+	public static final String SOUL_GLASS = "soul-glass";
 
 	@Override
 	public String categoryId() {
@@ -402,6 +405,63 @@ public final class CoreQuestRegistrar implements QuestCategoryRegistrar {
 						QuestTarget.id("minecraft:campfire"),
 						16,
 						"menu.madoku-craft.quests.making-fire.objective.crafting"
+					)
+				)
+			),
+			new QuestDefinition(
+				GLOWING_STONES,
+				"menu.madoku-craft.quests.glowing-stones",
+				"menu.madoku-craft.quests.glowing-stones.description",
+				QuestCategoryIds.CORE,
+				QuestRarity.LEGENDARY,
+				List.of(
+					QuestObjective.breaks(
+						QuestTarget.id("minecraft:glowstone"),
+						32,
+						"menu.madoku-craft.quests.glowing-stones.objective.break"
+					),
+					QuestObjective.crafts(
+						QuestTarget.id("minecraft:glowstone"),
+						24,
+						"menu.madoku-craft.quests.glowing-stones.objective.crafting"
+					)
+				)
+			),
+			new QuestDefinition(
+				PREMIUM_MATERIAL,
+				"menu.madoku-craft.quests.premium-material",
+				"menu.madoku-craft.quests.premium-material.description",
+				QuestCategoryIds.CORE,
+				QuestRarity.LEGENDARY,
+				List.of(
+					QuestObjective.breaks(
+						QuestTarget.id("minecraft:nether_quartz_ore"),
+						32,
+						"menu.madoku-craft.quests.premium-material.objective.break"
+					),
+					QuestObjective.crafts(
+						QuestTarget.id("minecraft:quartz_block"),
+						16,
+						"menu.madoku-craft.quests.premium-material.objective.crafting"
+					)
+				)
+			),
+			new QuestDefinition(
+				SOUL_GLASS,
+				"menu.madoku-craft.quests.soul-glass",
+				"menu.madoku-craft.quests.soul-glass.description",
+				QuestCategoryIds.CORE,
+				QuestRarity.LEGENDARY,
+				List.of(
+					QuestObjective.breaks(
+						QuestTarget.id("minecraft:soul_sand"),
+						32,
+						"menu.madoku-craft.quests.soul-glass.objective.break"
+					),
+					QuestObjective.smelts(
+						QuestTarget.id("minecraft:tinted_glass"),
+						32,
+						"menu.madoku-craft.quests.soul-glass.objective.smelt"
 					)
 				)
 			)

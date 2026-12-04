@@ -192,7 +192,10 @@ final class QuestConfigManager {
 			Map.entry(CoreQuestRegistrar.INFINITE_DIRT, buildDefaultFile(categoryId, CoreQuestRegistrar.INFINITE_DIRT)),
 			Map.entry(CoreQuestRegistrar.CHAINMAIL_ARMOR, buildDefaultFile(categoryId, CoreQuestRegistrar.CHAINMAIL_ARMOR)),
 			Map.entry(CoreQuestRegistrar.ENCHANTING_BOTTLES, buildDefaultFile(categoryId, CoreQuestRegistrar.ENCHANTING_BOTTLES)),
-			Map.entry(CoreQuestRegistrar.MAKING_FIRE, buildDefaultFile(categoryId, CoreQuestRegistrar.MAKING_FIRE))
+			Map.entry(CoreQuestRegistrar.MAKING_FIRE, buildDefaultFile(categoryId, CoreQuestRegistrar.MAKING_FIRE)),
+			Map.entry(CoreQuestRegistrar.GLOWING_STONES, buildDefaultFile(categoryId, CoreQuestRegistrar.GLOWING_STONES)),
+			Map.entry(CoreQuestRegistrar.PREMIUM_MATERIAL, buildDefaultFile(categoryId, CoreQuestRegistrar.PREMIUM_MATERIAL)),
+			Map.entry(CoreQuestRegistrar.SOUL_GLASS, buildDefaultFile(categoryId, CoreQuestRegistrar.SOUL_GLASS))
 		);
 		if (QuestCategoryIds.FARMING.equals(categoryId)) return Map.ofEntries(
 			Map.entry(FarmingQuestRegistrar.GROWING_POTATOES, buildDefaultFile(categoryId, FarmingQuestRegistrar.GROWING_POTATOES)),
