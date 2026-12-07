@@ -1,5 +1,6 @@
 package madoku.craft.java.quests;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 
 import madoku.craft.java.core.menu.MenuScreen;
@@ -113,7 +114,7 @@ public final class QuestsMenuScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() != 1) return super.mouseClicked(event, doubleClick);
+		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
 
 		int panelX = panelX();
 		int panelY = panelY();
@@ -165,7 +166,7 @@ public final class QuestsMenuScreen extends Screen {
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
-		if (event.button() == 1 && draggingScroller) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggingScroller) {
 			draggingScroller = false;
 			return true;
 		}
@@ -174,7 +175,7 @@ public final class QuestsMenuScreen extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
-		if (event.button() == 1 && draggingScroller) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggingScroller) {
 			int maxScrollOffset = maxScrollOffset();
 			int travel = SCROLLER_TRACK_HEIGHT - SCROLLER_HEIGHT;
 			if (maxScrollOffset > 0 && travel > 0) {
