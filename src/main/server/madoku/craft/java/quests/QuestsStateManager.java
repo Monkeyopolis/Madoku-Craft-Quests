@@ -25,7 +25,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -97,7 +97,7 @@ final class QuestsStateManager {
 	private static final Map<UUID, QuestScheduleEntry> SCHEDULE_BY_PLAYER = new HashMap<>();
 	private static final Map<UUID, Long> NEXT_PROGRESS_SYNC_TICKS = new HashMap<>();
 	private static final Map<UUID, KillAttribution> KILL_ATTRIBUTIONS = new HashMap<>();
-	private static final Map<String, Identifier> TARGET_IDENTIFIERS = new ConcurrentHashMap<>();
+	private static final Map<String, ResourceLocation> TARGET_IDENTIFIERS = new ConcurrentHashMap<>();
 	private static final PriorityQueue<KillAttribution> KILL_ATTRIBUTION_EXPIRIES = new PriorityQueue<>(
 		Comparator.comparingLong(KillAttribution::expiresAtTick)
 	);
@@ -724,13 +724,13 @@ final class QuestsStateManager {
 
 	private static boolean matchesBlock(QuestTarget target, BlockState state) {
 		if (target.kind() == QuestTarget.Kind.TAG) {
-			Identifier identifier = Identifier.tryParse(target.id());
+			ResourceLocation identifier = ResourceLocation.tryParse(target.id());
 			return identifier != null && state.is(TagKey.create(Registries.BLOCK, identifier));
 		}
-		Identifier blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+		ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
 		if (blockId == null) return false;
 		for (String targetId : target.ids()) {
-			Identifier identifier = Identifier.tryParse(targetId);
+			ResourceLocation identifier = ResourceLocation.tryParse(targetId);
 			if (identifier != null && identifier.equals(blockId)) return true;
 		}
 		return false;
@@ -739,30 +739,30 @@ final class QuestsStateManager {
 	private static boolean matchesItem(QuestTarget target, Item item) {
 		if (item == null) return false;
 		if (target.kind() == QuestTarget.Kind.TAG) {
-			Identifier identifier = Identifier.tryParse(target.id());
+			ResourceLocation identifier = ResourceLocation.tryParse(target.id());
 			if (identifier == null) return false;
 			return BuiltInRegistries.ITEM.wrapAsHolder(item).is(TagKey.create(Registries.ITEM, identifier));
 		}
-		Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
+		ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
 		if (itemId == null) return false;
 		for (String targetId : target.ids()) {
-			Identifier identifier = Identifier.tryParse(targetId);
+			ResourceLocation identifier = ResourceLocation.tryParse(targetId);
 			if (identifier != null && identifier.equals(itemId)) return true;
 		}
 		return false;
 	}
 
-	private static Identifier targetIdentifier(String value) {
+	private static ResourceLocation targetIdentifier(String value) {
 		if (value == null || value.isBlank()) return null;
 		String normalized = value.trim().toLowerCase(Locale.ROOT);
-		return TARGET_IDENTIFIERS.computeIfAbsent(normalized, Identifier::tryParse);
+		return TARGET_IDENTIFIERS.computeIfAbsent(normalized, ResourceLocation::tryParse);
 	}
 
 	private static final class KillMatchContext {
 		private final LivingEntity entity;
-		private final Identifier entityTypeId;
+		private final ResourceLocation entityTypeId;
 		private boolean variantResolved;
-		private Identifier variantId;
+		private ResourceLocation variantId;
 
 		private KillMatchContext(LivingEntity entity) {
 			this.entity = entity;
@@ -773,7 +773,7 @@ final class QuestsStateManager {
 			if (target == null || entity == null) return false;
 			boolean matchesTarget;
 			if (target.kind() == QuestTarget.Kind.TAG) {
-				Identifier identifier = targetIdentifier(target.id());
+				ResourceLocation identifier = targetIdentifier(target.id());
 				matchesTarget = identifier != null
 					&& entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, identifier));
 			} else {
@@ -789,7 +789,7 @@ final class QuestsStateManager {
 			if (!matchesTarget) return false;
 			if (target.variantId().isBlank()) return true;
 
-			Identifier expectedVariantId = targetIdentifier(target.variantId());
+			ResourceLocation expectedVariantId = targetIdentifier(target.variantId());
 			if (expectedVariantId == null) return false;
 			if (!variantResolved) {
 				variantResolved = true;
@@ -866,7 +866,7 @@ final class QuestsStateManager {
 		}
 	}
 
-	private record CategoryDefinition(String id, Identifier moduleId) {
+	private record CategoryDefinition(String id, ResourceLocation moduleId) {
 	}
 
 	private record KillAttribution(UUID victimId, UUID playerId, long expiresAtTick) {

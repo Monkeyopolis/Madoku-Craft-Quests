@@ -22,7 +22,7 @@ import madoku.craft.java.core.module.MadokuModuleLifecycleManager;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -61,7 +61,7 @@ public final class MadokuQuestsClient {
 			texture("madoku-menu/main-menu/quests-button-highlighted.png"),
 			60,
 			client -> {
-				if (client != null && client.player != null) client.setScreenAndShow(new QuestsMenuScreen());
+				if (client != null && client.player != null) client.setScreen(new QuestsMenuScreen());
 			}
 		));
 		ClientPlayNetworking.registerGlobalReceiver(QuestsPayloadAPIManager.TYPE, (payload, context) ->
@@ -442,17 +442,17 @@ public final class MadokuQuestsClient {
 		return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
 	}
 
-	private static Identifier texture(String path) {
-		return Identifier.fromNamespaceAndPath("madoku-craft", "textures/" + path);
+	private static ResourceLocation texture(String path) {
+		return ResourceLocation.fromNamespaceAndPath("madoku-craft", "textures/" + path);
 	}
 
-	public record QuestCategory(String id, String labelKey, Identifier iconTexture) {
+	public record QuestCategory(String id, String labelKey, ResourceLocation iconTexture) {
 	}
 
 	record QuestSelection(String questId) {
 	}
 
-	private record CategoryDefinition(String id, String labelKey, Identifier moduleId, String iconName) {
+	private record CategoryDefinition(String id, String labelKey, ResourceLocation moduleId, String iconName) {
 	}
 
 	public record QuestEntry(

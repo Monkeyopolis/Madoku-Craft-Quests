@@ -4,12 +4,12 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Clientbound snapshot of a player's current quest inventory. */
 public record QuestsPayloadAPIManager(long nextQuestWorldTime, String quests) implements CustomPacketPayload {
 	public static final Type<QuestsPayloadAPIManager> TYPE =
-		new Type<>(Identifier.fromNamespaceAndPath("madoku-craft", "quests_state"));
+		new Type<>(ResourceLocation.fromNamespaceAndPath("madoku-craft", "quests_state"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, QuestsPayloadAPIManager> CODEC =
 		StreamCodec.composite(
 			ByteBufCodecs.VAR_LONG,
@@ -32,7 +32,7 @@ public record QuestsPayloadAPIManager(long nextQuestWorldTime, String quests) im
 
 	public record TurnInPayload(String questId) implements CustomPacketPayload {
 		public static final Type<TurnInPayload> TYPE =
-			new Type<>(Identifier.fromNamespaceAndPath("madoku-craft", "quests_turn_in"));
+			new Type<>(ResourceLocation.fromNamespaceAndPath("madoku-craft", "quests_turn_in"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, TurnInPayload> CODEC = StreamCodec.composite(
 			ByteBufCodecs.STRING_UTF8, TurnInPayload::questId,
 			TurnInPayload::new

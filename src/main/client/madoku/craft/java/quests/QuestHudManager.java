@@ -4,19 +4,17 @@ import java.util.List;
 
 import madoku.craft.java.core.ui.UiLayoutAPIManager;
 import madoku.craft.java.core.ui.UiLayoutElement;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Renders the globally selected quest during gameplay and participates in the Alt-held layout editor. */
 final class QuestHudManager {
-	private static final Identifier QUEST_HUD_LAYOUT_ID = Identifier.fromNamespaceAndPath("madoku-craft", "selected-quest-hud");
-	private static final Identifier QUEST_HUD_COMPACT_TEXTURE = texture("madoku-menu/quests-menu/selected-quest-compact-hud.png");
-	private static final Identifier QUEST_HUD_FULL_TEXTURE = texture("madoku-menu/quests-menu/selected-quest-full-hud.png");
+	private static final ResourceLocation QUEST_HUD_LAYOUT_ID = ResourceLocation.fromNamespaceAndPath("madoku-craft", "selected-quest-hud");
+	private static final ResourceLocation QUEST_HUD_COMPACT_TEXTURE = texture("madoku-menu/quests-menu/selected-quest-compact-hud.png");
+	private static final ResourceLocation QUEST_HUD_FULL_TEXTURE = texture("madoku-menu/quests-menu/selected-quest-full-hud.png");
 	private static final int HUD_WIDTH = 78;
 	private static final int HUD_COMPACT_HEIGHT = 40;
 	private static final int HUD_FULL_HEIGHT = 60;
@@ -31,7 +29,7 @@ final class QuestHudManager {
 	private static String cachedQuestTitle;
 	private static boolean initialized;
 	private static final UiLayoutElement QUEST_HUD_LAYOUT = new UiLayoutElement() {
-		@Override public Identifier id() { return QUEST_HUD_LAYOUT_ID; }
+		@Override public ResourceLocation id() { return QUEST_HUD_LAYOUT_ID; }
 		@Override public int defaultX() { return 0; }
 		@Override public int defaultY() { return 0; }
 		@Override public int defaultX(Minecraft client) {
@@ -61,11 +59,7 @@ final class QuestHudManager {
 	static void initialize() {
 		if (initialized) return;
 		UiLayoutAPIManager.registerElement(QUEST_HUD_LAYOUT);
-		HudElementRegistry.attachElementAfter(
-			VanillaHudElements.MISC_OVERLAYS,
-			Identifier.fromNamespaceAndPath("madoku-craft", "selected-quest-hud"),
-			QuestHudManager::renderQuestHud
-		);
+        HudRenderCallback.EVENT.register(QuestHudManager::renderQuestHud);
 		initialized = true;
 	}
 
@@ -87,7 +81,7 @@ final class QuestHudManager {
 		int hudHeight = hudHeight(entry);
 
 		context.blit(
-			RenderPipelines.GUI_TEXTURED,
+			
 			objectiveCount > 1 ? QUEST_HUD_FULL_TEXTURE : QUEST_HUD_COMPACT_TEXTURE,
 			x,
 			y,
@@ -164,10 +158,10 @@ final class QuestHudManager {
 	}
 
 	private static void drawScaledLeftText(GuiGraphics context, Minecraft client, String text, int x, int y, float scale) {
-		context.pose().pushMatrix();
-		context.pose().scale(scale, scale);
+		context.pose().pushPose();
+		context.pose().scale(scale, scale, 1.0F);
 		context.drawString(client.font, text, Math.round(x / scale), Math.round(y / scale), TEXT_COLOR, true);
-		context.pose().popMatrix();
+		context.pose().popPose();
 	}
 
 	private static void drawScaledCenteredText(GuiGraphics context, Minecraft client, String text, int centerX, int y, float scale) {
@@ -178,11 +172,11 @@ final class QuestHudManager {
 
 	private static void drawProgressCount(GuiGraphics context, Minecraft client, String text, int centerX, int y, float scale) {
 		if (text == null || text.isEmpty()) return;
-		context.pose().pushMatrix();
-		context.pose().translate(centerX, y);
-		context.pose().scale(scale, scale);
+		context.pose().pushPose();
+		context.pose().translate(centerX, y, 0.0F);
+		context.pose().scale(scale, scale, 1.0F);
 		context.drawString(client.font, text, Math.round(-client.font.width(text) / 2.0F), 0, TEXT_COLOR, true);
-		context.pose().popMatrix();
+		context.pose().popPose();
 	}
 
 	private static int scaledTextHeight(Minecraft client, float scale) {
@@ -223,7 +217,7 @@ final class QuestHudManager {
 		return textWidth <= 0 ? preferredScale : Math.min(preferredScale, maxWidth / (float) textWidth);
 	}
 
-	private static Identifier texture(String path) {
-		return Identifier.fromNamespaceAndPath("madoku-craft", "textures/" + path);
+	private static ResourceLocation texture(String path) {
+		return ResourceLocation.fromNamespaceAndPath("madoku-craft", "textures/" + path);
 	}
 }

@@ -5,15 +5,15 @@ import madoku.craft.java.core.module.MadokuModuleIds;
 import java.util.List;
 import java.util.Set;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Registration point for quests that bridge multiple optional modules. */
 public final class CompatQuestRegistrar implements QuestCategoryRegistrar {
-	private static final Set<Identifier> FARMING_AND_ITEMS = Set.of(
+	private static final Set<ResourceLocation> FARMING_AND_ITEMS = Set.of(
 		MadokuModuleIds.FARMING,
 		MadokuModuleIds.ITEMS
 	);
-	private static final Set<Identifier> ITEMS_ONLY = Set.of(MadokuModuleIds.ITEMS);
+	private static final Set<ResourceLocation> ITEMS_ONLY = Set.of(MadokuModuleIds.ITEMS);
 
 	public static final String MAKING_GLOWING_PIES = "making-glowing-pies";
 	public static final String COOKING_BEETROOT_SOUP = "cooking-beetroot-soup";

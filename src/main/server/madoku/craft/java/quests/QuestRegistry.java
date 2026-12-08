@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Central registry for standard quest definitions and weighted assignment. */
 public final class QuestRegistry {
@@ -206,7 +206,7 @@ public final class QuestRegistry {
 
 	private static boolean modulesAvailable(QuestDefinition definition) {
 		MadokuModuleLifecycleManager lifecycle = MadokuModuleLifecycleManager.server();
-		for (Identifier moduleId : definition.requiredModules()) {
+		for (ResourceLocation moduleId : definition.requiredModules()) {
 			if (!lifecycle.isRunning(moduleId)) return false;
 		}
 		return true;

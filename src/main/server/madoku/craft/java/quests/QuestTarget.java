@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** A registry identifier or tag used by a quest objective. An optional variant id narrows kill targets. */
 public record QuestTarget(Kind kind, String id, List<String> ids, String variantId) {
@@ -30,7 +30,7 @@ public record QuestTarget(Kind kind, String id, List<String> ids, String variant
 		ids = List.copyOf(normalizedIds);
 		variantId = variantId == null ? "" : variantId.trim().toLowerCase(Locale.ROOT);
 		if (!variantId.isBlank()
-			&& (!variantId.contains(":") || Identifier.tryParse(variantId) == null)) {
+			&& (!variantId.contains(":") || ResourceLocation.tryParse(variantId) == null)) {
 			throw new IllegalArgumentException("Quest target variant id must be a valid namespaced identifier.");
 		}
 	}

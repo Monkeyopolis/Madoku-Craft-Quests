@@ -8,7 +8,7 @@ import net.fabricmc.api.ModInitializer;
 /** Fabric entrypoint for the standalone Quests module. */
 public final class MadokuQuestsInitializer implements ModInitializer, MadokuStandaloneModule {
 	@Override
-	public net.minecraft.resources.Identifier id() {
+	public net.minecraft.resources.ResourceLocation id() {
 		return MadokuModuleIds.QUESTS;
 	}
 

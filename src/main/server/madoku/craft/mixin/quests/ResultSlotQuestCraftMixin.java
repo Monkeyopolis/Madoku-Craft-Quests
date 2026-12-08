@@ -3,7 +3,6 @@ package madoku.craft.mixin.quests;
 import madoku.craft.java.quests.QuestsStateBridge;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractCraftingMenu;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +17,6 @@ public abstract class ResultSlotQuestCraftMixin {
 	private void madokuCraft$trackCraftedOutput(Player player, ItemStack stack, CallbackInfo ci) {
 		if (!(player instanceof ServerPlayer serverPlayer)
 			|| QuestsStateBridge.isShiftResultTransferActive()
-			|| !(serverPlayer.containerMenu instanceof AbstractCraftingMenu)
 			|| stack == null
 			|| stack.isEmpty()) return;
 		QuestsStateBridge.onItemCrafted(serverPlayer, stack.getItem(), stack.getCount());

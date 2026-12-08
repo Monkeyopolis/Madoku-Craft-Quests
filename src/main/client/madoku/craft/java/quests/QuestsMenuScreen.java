@@ -8,26 +8,25 @@ import madoku.craft.java.core.menu.MenuSoundManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Placeholder Quests screen with the final category, viewport, and scroll layout. */
 public final class QuestsMenuScreen extends Screen {
-	private static final Identifier CONTAINER_TEXTURE = texture("madoku-menu/quests-menu/quests-menu-container.png");
-	private static final Identifier QUEST_ENTRY_COMPACT_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-compact.png");
-	private static final Identifier QUEST_ENTRY_COMPACT_SELECTED_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-compact-selected.png");
-	private static final Identifier QUEST_ENTRY_FULL_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-full.png");
-	private static final Identifier QUEST_ENTRY_FULL_SELECTED_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-full-selected.png");
-	private static final Identifier CATEGORY_SLOT_TEXTURE = texture("shared-ui/category-slot.png");
-	private static final Identifier CATEGORY_SLOT_SELECTED_TEXTURE = texture("shared-ui/category-slot-selected.png");
-	private static final Identifier COMPLETED_BUTTON_TEXTURE = texture("shared-ui/completed-button.png");
-	private static final Identifier INCOMPLETE_BUTTON_TEXTURE = texture("shared-ui/incomplete-button.png");
-	private static final Identifier EXIT_TEXTURE = texture("shared-ui/exit-button.png");
-	private static final Identifier EXIT_HIGHLIGHTED_TEXTURE = texture("shared-ui/exit-button-highlighted.png");
-	private static final Identifier SCROLLER_TEXTURE = texture("shared-ui/scroller.png");
-	private static final Identifier SCROLLER_HIGHLIGHTED_TEXTURE = texture("shared-ui/scroller-highlighted.png");
+	private static final ResourceLocation CONTAINER_TEXTURE = texture("madoku-menu/quests-menu/quests-menu-container.png");
+	private static final ResourceLocation QUEST_ENTRY_COMPACT_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-compact.png");
+	private static final ResourceLocation QUEST_ENTRY_COMPACT_SELECTED_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-compact-selected.png");
+	private static final ResourceLocation QUEST_ENTRY_FULL_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-full.png");
+	private static final ResourceLocation QUEST_ENTRY_FULL_SELECTED_TEXTURE = texture("madoku-menu/quests-menu/quest-entry-full-selected.png");
+	private static final ResourceLocation CATEGORY_SLOT_TEXTURE = texture("shared-ui/category-slot.png");
+	private static final ResourceLocation CATEGORY_SLOT_SELECTED_TEXTURE = texture("shared-ui/category-slot-selected.png");
+	private static final ResourceLocation COMPLETED_BUTTON_TEXTURE = texture("shared-ui/completed-button.png");
+	private static final ResourceLocation INCOMPLETE_BUTTON_TEXTURE = texture("shared-ui/incomplete-button.png");
+	private static final ResourceLocation EXIT_TEXTURE = texture("shared-ui/exit-button.png");
+	private static final ResourceLocation EXIT_HIGHLIGHTED_TEXTURE = texture("shared-ui/exit-button-highlighted.png");
+	private static final ResourceLocation SCROLLER_TEXTURE = texture("shared-ui/scroller.png");
+	private static final ResourceLocation SCROLLER_HIGHLIGHTED_TEXTURE = texture("shared-ui/scroller-highlighted.png");
 	private static final int TEXTURE_SIZE = 256;
 	private static final int BACKGROUND_RENDER_SIZE = 256;
 	private static final int PANEL_WIDTH = 176;
@@ -93,7 +92,7 @@ public final class QuestsMenuScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		Minecraft.getInstance().setScreenAndShow(null);
+		Minecraft.getInstance().setScreen(null);
 	}
 
 	@Override
@@ -113,19 +112,19 @@ public final class QuestsMenuScreen extends Screen {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		if (button != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(mouseX, mouseY, button);
 
 		int panelX = panelX();
 		int panelY = panelY();
-		if (contains(panelX + EXIT_X, panelY + EXIT_Y, EXIT_SIZE, EXIT_SIZE, event.x(), event.y())) {
+		if (contains(panelX + EXIT_X, panelY + EXIT_Y, EXIT_SIZE, EXIT_SIZE, mouseX, mouseY)) {
 			MenuSoundManager.playButtonClick();
-			Minecraft.getInstance().setScreenAndShow(new MenuScreen());
+			Minecraft.getInstance().setScreen(new MenuScreen());
 			return true;
 		}
 
 		for (int index = 0; index < categories.size(); index++) {
-			if (!categorySlotBounds(panelX, panelY, index).contains(event.x(), event.y())) continue;
+			if (!categorySlotBounds(panelX, panelY, index).contains(mouseX, mouseY)) continue;
 			if (selectedCategory != index) {
 				selectedCategory = index;
 				scrollOffset = 0;
@@ -134,21 +133,21 @@ public final class QuestsMenuScreen extends Screen {
 			return true;
 		}
 
-		if (isScrolling() && scrollerBounds(panelX, panelY).contains(event.x(), event.y())) {
+		if (isScrolling() && scrollerBounds(panelX, panelY).contains(mouseX, mouseY)) {
 			draggingScroller = true;
-			scrollerDragOffset = (int) Math.round(event.y()) - scrollerBounds(panelX, panelY).y();
+			scrollerDragOffset = (int) Math.round(mouseY) - scrollerBounds(panelX, panelY).y();
 			return true;
 		}
 
-		if (questViewportBounds(panelX, panelY).contains(event.x(), event.y())) {
+		if (questViewportBounds(panelX, panelY).contains(mouseX, mouseY)) {
 			for (int index = 0; index < currentQuestCount(); index++) {
 				Bounds entry = questEntryBounds(panelX, panelY, index);
-				if (!entry.contains(event.x(), event.y())) continue;
+				if (!entry.contains(mouseX, mouseY)) continue;
 				String categoryId = selectedCategory < categories.size() ? categories.get(selectedCategory).id() : "";
 				MadokuQuestsClient.QuestEntry questEntry = MadokuQuestsClient.questEntry(categoryId, index);
 				if (questEntry == null) return true;
 				boolean alreadySelected = MadokuQuestsClient.isQuestSelected(questEntry.id());
-				if (statusBounds(entry).contains(event.x(), event.y())) {
+				if (statusBounds(entry).contains(mouseX, mouseY)) {
 					if (MadokuQuestsClient.questComplete(categoryId, index)) {
 						MadokuQuestsClient.turnInQuest(questEntry.id());
 						MenuSoundManager.playButtonClick();
@@ -161,31 +160,31 @@ public final class QuestsMenuScreen extends Screen {
 				return true;
 			}
 		}
-		return super.mouseClicked(event, doubleClick);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 
 	@Override
-	public boolean mouseReleased(MouseButtonEvent event) {
-		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggingScroller) {
+	public boolean mouseReleased(double mouseX, double mouseY, int button) {
+		if (button == InputConstants.MOUSE_BUTTON_LEFT && draggingScroller) {
 			draggingScroller = false;
 			return true;
 		}
-		return super.mouseReleased(event);
+		return super.mouseReleased(mouseX, mouseY, button);
 	}
 
 	@Override
-	public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
-		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggingScroller) {
+	public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+		if (button == InputConstants.MOUSE_BUTTON_LEFT && draggingScroller) {
 			int maxScrollOffset = maxScrollOffset();
 			int travel = SCROLLER_TRACK_HEIGHT - SCROLLER_HEIGHT;
 			if (maxScrollOffset > 0 && travel > 0) {
-				int trackOffset = (int) Math.round(event.y()) - panelY() - SCROLLER_Y - scrollerDragOffset;
+				int trackOffset = (int) Math.round(mouseY) - panelY() - SCROLLER_Y - scrollerDragOffset;
 				int clampedTrackOffset = Math.max(0, Math.min(trackOffset, travel));
 				scrollOffset = Math.round(clampedTrackOffset * maxScrollOffset / (float) travel);
 			}
 			return true;
 		}
-		return super.mouseDragged(event, deltaX, deltaY);
+		return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
 	}
 
 	@Override
@@ -200,12 +199,12 @@ public final class QuestsMenuScreen extends Screen {
 	}
 
 	private void renderMenu(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.fill(RenderPipelines.GUI, 0, 0, this.width, this.height, 0x88000000);
+		guiGraphics.fill( 0, 0, this.width, this.height, 0x88000000);
 
 		int panelX = panelX();
 		int panelY = panelY();
 		guiGraphics.blit(
-			RenderPipelines.GUI_TEXTURED,
+			
 			CONTAINER_TEXTURE,
 			panelX,
 			panelY,
@@ -242,7 +241,7 @@ public final class QuestsMenuScreen extends Screen {
 
 		boolean exitHovered = contains(panelX + EXIT_X, panelY + EXIT_Y, EXIT_SIZE, EXIT_SIZE, mouseX, mouseY);
 		guiGraphics.blit(
-			RenderPipelines.GUI_TEXTURED,
+			
 			exitHovered ? EXIT_HIGHLIGHTED_TEXTURE : EXIT_TEXTURE,
 			panelX + EXIT_X,
 			panelY + EXIT_Y,
@@ -258,7 +257,7 @@ public final class QuestsMenuScreen extends Screen {
 			MadokuQuestsClient.QuestCategory category = categories.get(index);
 			Bounds slot = categorySlotBounds(panelX, panelY, index);
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				
 				selectedCategory == index ? CATEGORY_SLOT_SELECTED_TEXTURE : CATEGORY_SLOT_TEXTURE,
 				slot.x(),
 				slot.y(),
@@ -270,7 +269,7 @@ public final class QuestsMenuScreen extends Screen {
 				CATEGORY_SLOT_SIZE
 			);
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				
 				category.iconTexture(),
 				panelX + CATEGORY_ICON_X,
 				panelY + CATEGORY_ICON_TOP + index * CATEGORY_ICON_STEP,
@@ -299,7 +298,7 @@ public final class QuestsMenuScreen extends Screen {
 			int entryHeight = questEntryHeight(questEntry);
 			boolean fullEntry = entryHeight == QUEST_ENTRY_FULL_HEIGHT;
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				
 				selected
 					? (fullEntry ? QUEST_ENTRY_FULL_SELECTED_TEXTURE : QUEST_ENTRY_COMPACT_SELECTED_TEXTURE)
 					: (fullEntry ? QUEST_ENTRY_FULL_TEXTURE : QUEST_ENTRY_COMPACT_TEXTURE),
@@ -370,7 +369,7 @@ public final class QuestsMenuScreen extends Screen {
 				}
 			}
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				
 				MadokuQuestsClient.questComplete(
 					selectedCategory < categories.size() ? categories.get(selectedCategory).id() : "",
 					index
@@ -391,7 +390,7 @@ public final class QuestsMenuScreen extends Screen {
 			Bounds scroller = scrollerBounds(panelX, panelY);
 			boolean scrollerHovered = scroller.contains(mouseX, mouseY);
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				
 				scrollerHovered || draggingScroller ? SCROLLER_HIGHLIGHTED_TEXTURE : SCROLLER_TEXTURE,
 				scroller.x(),
 				scroller.y(),
@@ -571,10 +570,10 @@ public final class QuestsMenuScreen extends Screen {
 
 	private void drawScaledLeftText(GuiGraphics guiGraphics, String text, int x, int y, float scale, int color) {
 		if (text == null || text.isEmpty()) return;
-		guiGraphics.pose().pushMatrix();
-		guiGraphics.pose().scale(scale, scale);
+		guiGraphics.pose().pushPose();
+		guiGraphics.pose().scale(scale, scale, 1.0F);
 		guiGraphics.drawString(this.font, text, Math.round(x / scale), Math.round(y / scale), color, false);
-		guiGraphics.pose().popMatrix();
+		guiGraphics.pose().popPose();
 	}
 
 	private void drawFittedLeftText(
@@ -597,11 +596,11 @@ public final class QuestsMenuScreen extends Screen {
 
 	private void drawProgressCount(GuiGraphics guiGraphics, String text, int centerX, int y, float scale, int color) {
 		if (text == null || text.isEmpty()) return;
-		guiGraphics.pose().pushMatrix();
-		guiGraphics.pose().translate(centerX, y);
-		guiGraphics.pose().scale(scale, scale);
+		guiGraphics.pose().pushPose();
+		guiGraphics.pose().translate(centerX, y, 0.0F);
+		guiGraphics.pose().scale(scale, scale, 1.0F);
 		guiGraphics.drawString(this.font, text, Math.round(-this.font.width(text) / 2.0F), 0, color, false);
-		guiGraphics.pose().popMatrix();
+		guiGraphics.pose().popPose();
 	}
 
 	private void drawFittedRightText(
@@ -628,8 +627,8 @@ public final class QuestsMenuScreen extends Screen {
 		return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
 	}
 
-	private static Identifier texture(String path) {
-		return Identifier.fromNamespaceAndPath("madoku-craft", "textures/" + path);
+	private static ResourceLocation texture(String path) {
+		return ResourceLocation.fromNamespaceAndPath("madoku-craft", "textures/" + path);
 	}
 
 	private record Bounds(int x, int y, int width, int height) {

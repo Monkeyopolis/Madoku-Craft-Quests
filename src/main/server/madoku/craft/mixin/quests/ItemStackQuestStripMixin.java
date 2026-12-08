@@ -4,7 +4,7 @@ import madoku.craft.java.quests.QuestsStateBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -25,7 +25,7 @@ public abstract class ItemStackQuestStripMixin {
 	@Unique
 	private static final TagKey<Block> MADOKU_LOGS = TagKey.create(
 		Registries.BLOCK,
-		Identifier.fromNamespaceAndPath("minecraft", "logs")
+		ResourceLocation.fromNamespaceAndPath("minecraft", "logs")
 	);
 	@Unique
 	private BlockState madokuCraft$beforeStripState;
@@ -54,7 +54,7 @@ public abstract class ItemStackQuestStripMixin {
 
 	@Unique
 	private static boolean madokuCraft$isStrippedLog(BlockState state) {
-		Identifier blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+		ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
 		return blockId != null && blockId.getPath().startsWith("stripped_");
 	}
 }

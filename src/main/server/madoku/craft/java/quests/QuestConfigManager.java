@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Loads one managed JSON quest file per quest from each quest category folder. */
 final class QuestConfigManager {
@@ -279,7 +279,7 @@ final class QuestConfigManager {
 		String categoryId,
 		String rarity,
 		List<?> objectives,
-		Set<Identifier> requiredModules
+		Set<ResourceLocation> requiredModules
 	) {
 		JsonObject root = new JsonObject();
 		JsonObject quest = new JsonObject();
@@ -289,7 +289,7 @@ final class QuestConfigManager {
 		quest.addProperty(CATEGORY, categoryId);
 		quest.addProperty(RARITY, rarity);
 		JsonArray requiredModuleArray = new JsonArray();
-		for (Identifier moduleId : requiredModules) requiredModuleArray.add(moduleId.toString());
+		for (ResourceLocation moduleId : requiredModules) requiredModuleArray.add(moduleId.toString());
 		quest.add(REQUIRED_MODULES, requiredModuleArray);
 		JsonArray objectiveArray = new JsonArray();
 		for (Object value : objectives) {
@@ -364,9 +364,9 @@ final class QuestConfigManager {
 			}
 			objectives.add(objective);
 		}
-		Set<Identifier> requiredModules = new LinkedHashSet<>();
+		Set<ResourceLocation> requiredModules = new LinkedHashSet<>();
 		for (String moduleId : readStrings(quest, REQUIRED_MODULES)) {
-			Identifier parsedModuleId = Identifier.tryParse(moduleId);
+			ResourceLocation parsedModuleId = ResourceLocation.tryParse(moduleId);
 			if (parsedModuleId == null) {
 				LOGGER.warn("Skipping quest '{}' because required module ID '{}' is invalid.", id, moduleId);
 				return null;

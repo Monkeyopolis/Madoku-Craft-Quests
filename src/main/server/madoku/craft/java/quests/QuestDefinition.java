@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Immutable definition for a quest that can be assigned to a category. */
 public record QuestDefinition(
@@ -14,7 +14,7 @@ public record QuestDefinition(
 	String categoryId,
 	QuestRarity rarity,
 	List<QuestObjective> objectives,
-	Set<Identifier> requiredModules
+	Set<ResourceLocation> requiredModules
 ) {
 	private static final int MAX_OBJECTIVES = 3;
 
