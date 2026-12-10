@@ -1,7 +1,8 @@
 package madoku.craft.java.quests;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 
 /** Draws the quest progress indicator directly as colored GUI rectangles. */
 final class QuestProgressRenderer {
@@ -18,9 +19,9 @@ final class QuestProgressRenderer {
 		int safeRequired = Math.max(1, required);
 		int safeProgress = Math.max(0, Math.min(progress, safeRequired));
 		int completedWidth = Math.round(width * safeProgress / (float) safeRequired);
-		graphics.fill(RenderPipelines.GUI, x, y, x + width, y + height, INCOMPLETE_COLOR);
+		graphics.fill(GuiPipeline.DEFAULT, x, y, x + width, y + height, INCOMPLETE_COLOR);
 		if (completedWidth > 0) {
-			graphics.fill(RenderPipelines.GUI, x, y, x + completedWidth, y + height, COMPLETE_COLOR);
+			graphics.fill(GuiPipeline.DEFAULT, x, y, x + completedWidth, y + height, COMPLETE_COLOR);
 		}
 	}
 }

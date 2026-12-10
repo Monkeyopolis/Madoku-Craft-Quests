@@ -5,9 +5,9 @@ import madoku.craft.java.quests.QuestsStateBridge;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BucketPickup;
@@ -36,7 +36,7 @@ public abstract class BucketItemQuestUseMixin {
 		ItemStack result = bucketPickup.pickupBlock(entity, level, pos, state);
 		ServerLevel serverLevel = level instanceof ServerLevel value ? value : null;
 		ServerPlayer serverPlayer = entity instanceof ServerPlayer value ? value : null;
-		boolean isLava = state != null && state.getFluidState().is(FluidTags.LAVA);
+		boolean isLava = state != null && state.getFluidState().getType() == Fluids.LAVA;
 		boolean isSource = state != null && state.getFluidState().isSource();
 		boolean isPlayerPlaced = serverLevel != null && ChunkDataAPIManager.isPlayerPlacedBlock(serverLevel, pos);
 		if (result.isEmpty()

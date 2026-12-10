@@ -1,5 +1,7 @@
 package madoku.craft.java.quests;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import java.util.List;
 
 import madoku.craft.java.core.menu.MenuScreen;
@@ -8,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -108,7 +109,12 @@ public final class QuestsMenuScreen extends Screen {
 				}
 			}
 		}
-		this.addRenderableOnly((guiGraphics, mouseX, mouseY, partialTick) -> renderMenu(guiGraphics, mouseX, mouseY));
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		renderMenu(graphics, graphics.mouseX(), graphics.mouseY());
 	}
 
 	@Override
@@ -199,12 +205,12 @@ public final class QuestsMenuScreen extends Screen {
 	}
 
 	private void renderMenu(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-		guiGraphics.fill(RenderPipelines.GUI, 0, 0, this.width, this.height, 0x88000000);
+		guiGraphics.fill(GuiPipeline.DEFAULT, 0, 0, this.width, this.height, 0x88000000);
 
 		int panelX = panelX();
 		int panelY = panelY();
 		guiGraphics.blit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			CONTAINER_TEXTURE,
 			panelX,
 			panelY,
@@ -241,7 +247,7 @@ public final class QuestsMenuScreen extends Screen {
 
 		boolean exitHovered = contains(panelX + EXIT_X, panelY + EXIT_Y, EXIT_SIZE, EXIT_SIZE, mouseX, mouseY);
 		guiGraphics.blit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			exitHovered ? EXIT_HIGHLIGHTED_TEXTURE : EXIT_TEXTURE,
 			panelX + EXIT_X,
 			panelY + EXIT_Y,
@@ -257,7 +263,7 @@ public final class QuestsMenuScreen extends Screen {
 			MadokuQuestsClient.QuestCategory category = categories.get(index);
 			Bounds slot = categorySlotBounds(panelX, panelY, index);
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				selectedCategory == index ? CATEGORY_SLOT_SELECTED_TEXTURE : CATEGORY_SLOT_TEXTURE,
 				slot.x(),
 				slot.y(),
@@ -269,7 +275,7 @@ public final class QuestsMenuScreen extends Screen {
 				CATEGORY_SLOT_SIZE
 			);
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				category.iconTexture(),
 				panelX + CATEGORY_ICON_X,
 				panelY + CATEGORY_ICON_TOP + index * CATEGORY_ICON_STEP,
@@ -298,7 +304,7 @@ public final class QuestsMenuScreen extends Screen {
 			int entryHeight = questEntryHeight(questEntry);
 			boolean fullEntry = entryHeight == QUEST_ENTRY_FULL_HEIGHT;
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				selected
 					? (fullEntry ? QUEST_ENTRY_FULL_SELECTED_TEXTURE : QUEST_ENTRY_COMPACT_SELECTED_TEXTURE)
 					: (fullEntry ? QUEST_ENTRY_FULL_TEXTURE : QUEST_ENTRY_COMPACT_TEXTURE),
@@ -369,7 +375,7 @@ public final class QuestsMenuScreen extends Screen {
 				}
 			}
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				MadokuQuestsClient.questComplete(
 					selectedCategory < categories.size() ? categories.get(selectedCategory).id() : "",
 					index
@@ -390,7 +396,7 @@ public final class QuestsMenuScreen extends Screen {
 			Bounds scroller = scrollerBounds(panelX, panelY);
 			boolean scrollerHovered = scroller.contains(mouseX, mouseY);
 			guiGraphics.blit(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				scrollerHovered || draggingScroller ? SCROLLER_HIGHLIGHTED_TEXTURE : SCROLLER_TEXTURE,
 				scroller.x(),
 				scroller.y(),

@@ -724,6 +724,7 @@ final class QuestsStateManager {
 	}
 
 	private static boolean matchesBlock(QuestTarget target, BlockState state) {
+		if (target == null || state == null) return false;
 		if (target.kind() == QuestTarget.Kind.TAG) {
 			Identifier identifier = Identifier.tryParse(target.id());
 			return identifier != null && state.is(TagKey.create(Registries.BLOCK, identifier));
@@ -936,8 +937,7 @@ final class QuestsStateManager {
 				QuestObjective objective = definition.objectives().get(index);
 				if (objective.subcategory() != QuestSubcategory.BREAK) continue;
 				int required = requiredCount(definition, index);
-				boolean matches = matchesBlock(objective.target(), state);
-				if (progress[index] >= required || !matches) continue;
+				if (progress[index] >= required || !matchesBlock(objective.target(), state)) continue;
 				progress[index]++;
 				changed = true;
 			}

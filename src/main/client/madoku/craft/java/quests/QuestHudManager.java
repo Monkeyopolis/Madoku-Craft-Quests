@@ -1,15 +1,16 @@
 package madoku.craft.java.quests;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import java.util.List;
 
 import madoku.craft.java.core.ui.UiLayoutAPIManager;
 import madoku.craft.java.core.ui.UiLayoutElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /** Renders the globally selected quest during gameplay and participates in the Alt-held layout editor. */
@@ -69,7 +70,7 @@ final class QuestHudManager {
 		initialized = true;
 	}
 
-	private static void renderQuestHud(GuiGraphicsExtractor context, DeltaTracker tickCounter) {
+	private static void renderQuestHud(GuiGraphicsExtractor context) {
 		Minecraft client = Minecraft.getInstance();
 		if (UiLayoutAPIManager.isEditMode()) return;
 		UiLayoutAPIManager.Position position = UiLayoutAPIManager.position(QUEST_HUD_LAYOUT);
@@ -87,7 +88,7 @@ final class QuestHudManager {
 		int hudHeight = hudHeight(entry);
 
 		context.blit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			objectiveCount > 1 ? QUEST_HUD_FULL_TEXTURE : QUEST_HUD_COMPACT_TEXTURE,
 			x,
 			y,
