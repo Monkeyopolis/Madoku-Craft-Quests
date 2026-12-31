@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "madoku-craft-quests",
+	"version": "${version}",
+	"name": "Madoku Craft: Quests",
+	"description": "The Quests module for Madoku Craft.",
+	"authors": [
+		"Monkeyopolis"
+	],
+	"contact": {
+		"sources": "https://github.com/Monkeyopolis/Madoku-Craft-Quests"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/madoku-craft-quests/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"madoku.craft.quests.MadokuCraftQuests"
+		],
+		"client": [
+			"madoku.craft.quests.client.MadokuCraftQuestsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": "${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "${fabric_api_version}",
+		"madoku-craft-core": "${core_version}"
+	}
+}
